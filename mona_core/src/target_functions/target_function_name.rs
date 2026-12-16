@@ -142,4 +142,7 @@ pub enum TargetFunctionName {
     MityaOnField,
     MityaOffField,
     ValeriyDefault,
+    AnastasyaOnField,
+    AnastasyaOffField,
+    DanicaDefault,
 }

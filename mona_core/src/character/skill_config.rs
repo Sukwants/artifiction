@@ -106,5 +106,7 @@ pub enum CharacterSkillConfig {
         beacon_generated_during_charge: bool,
     },
     Valeriy { offensive_directive: bool, impact_momentum_consumed: usize, c2_overflow_momentum: usize },
+    Anastasya { blessing: usize, crown_on_field: bool, to_the_new_world: bool, sealed_other_count: usize, anastasya_sealed: bool },
+    Danica { attendant_form: usize, storm_anchor: bool, burst_enhancement: bool, blessing_stacks: usize, c2_purge_order: bool },
     NoConfig,
 }

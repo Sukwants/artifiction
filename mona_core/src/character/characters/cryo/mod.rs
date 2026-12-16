@@ -44,3 +44,6 @@ pub use sandrone::Sandrone;
 
 pub mod odette;
 pub use odette::Odette;
+
+pub mod anastasya;
+pub use anastasya::Anastasya;

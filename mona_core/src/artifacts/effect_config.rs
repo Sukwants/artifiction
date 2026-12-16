@@ -256,6 +256,12 @@ pub struct ConfigHeartOfTheFurnace {
     pub set4_rate: f64,
 }
 
+#[derive(Serialize, Deserialize)]
+#[derive(Debug, Clone, Default)]
+pub struct ConfigEpochalAdvent {
+    pub set4_rate: f64,
+}
+
 #[derive(Default, Debug, Clone)]
 #[derive(Serialize, Deserialize)]
 pub struct ArtifactEffectConfig {
@@ -302,6 +308,7 @@ pub struct ArtifactEffectConfig {
     pub config_celestial_gift: ConfigCelestialGift,
     pub config_scarlet_proof: ConfigScarletProof,
     pub config_heart_of_the_furnace: ConfigHeartOfTheFurnace,
+    pub config_epochal_advent: ConfigEpochalAdvent,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -350,6 +357,7 @@ pub struct ArtifactConfigInterface {
     pub config_celestial_gift: Option<ConfigCelestialGift>,
     pub config_scarlet_proof: Option<ConfigScarletProof>,
     pub config_heart_of_the_furnace: Option<ConfigHeartOfTheFurnace>,
+    pub config_epochal_advent: Option<ConfigEpochalAdvent>,
 }
 
 impl ArtifactConfigInterface {
@@ -398,6 +406,7 @@ impl ArtifactConfigInterface {
             config_celestial_gift: self.config_celestial_gift.unwrap_or_default(),
             config_scarlet_proof: self.config_scarlet_proof.unwrap_or_default(),
             config_heart_of_the_furnace: self.config_heart_of_the_furnace.unwrap_or_default(),
+            config_epochal_advent: self.config_epochal_advent.unwrap_or_default(),
         }
     }
 }
@@ -550,6 +559,11 @@ impl ArtifactEffectConfigBuilder {
 
     pub fn heart_of_the_furnace(&mut self, set4_rate: f64) -> &mut Self {
         self.config.config_heart_of_the_furnace.set4_rate = set4_rate;
+        self
+    }
+
+    pub fn epochal_advent(&mut self, set4_rate: f64) -> &mut Self {
+        self.config.config_epochal_advent.set4_rate = set4_rate;
         self
     }
 }

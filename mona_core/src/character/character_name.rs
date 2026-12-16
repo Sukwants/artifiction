@@ -163,6 +163,8 @@ pub enum CharacterName {
     Vodyanitsa,
     Mitya,
     Valeriy,
+    Anastasya,
+    Danica,
 }
 
 impl CharacterName {

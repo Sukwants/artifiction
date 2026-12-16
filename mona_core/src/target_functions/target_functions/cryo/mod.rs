@@ -19,6 +19,8 @@ pub mod citlali_default;
 pub mod lohen_default;
 pub mod sandrone_default;
 pub mod odette_default;
+pub mod anastasya_on_field;
+pub mod anastasya_off_field;
 pub mod aether_cryo_default;
 pub mod lumine_cryo_default;
 
@@ -43,5 +45,7 @@ pub use citlali_default::CitlaliDefaultTargetFunction;
 pub use lohen_default::LohenDefaultTargetFunction;
 pub use sandrone_default::SandroneDefaultTargetFunction;
 pub use odette_default::OdetteDefaultTargetFunction;
+pub use anastasya_on_field::AnastasyaOnFieldTargetFunction;
+pub use anastasya_off_field::AnastasyaOffFieldTargetFunction;
 pub use aether_cryo_default::AetherCryoDefaultTargetFunction;
 pub use lumine_cryo_default::LumineCryoDefaultTargetFunction;

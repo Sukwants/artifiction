@@ -86,6 +86,8 @@ pub enum ArtifactSetName {
     DisenchantmentInDeepShadow,
     ScarletProof,
     HeartOfTheFurnace,
+    EpochalAdvent,
+    EmpyreanSojourn,
 }
 
 impl ArtifactSetName {

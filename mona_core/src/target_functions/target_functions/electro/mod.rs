@@ -18,6 +18,7 @@ pub mod alyosha_default;
 pub mod mitya_on_field;
 pub mod mitya_off_field;
 pub mod valeriy_default;
+pub mod danica_default;
 
 pub use beidou_default::BeidouDefaultTargetFunction;
 pub use fischl_default::FischlDefaultTargetFunction;
@@ -39,3 +40,4 @@ pub use alyosha_default::AlyoshaDefaultTargetFunction;
 pub use mitya_on_field::MityaOnFieldTargetFunction;
 pub use mitya_off_field::MityaOffFieldTargetFunction;
 pub use valeriy_default::ValeriyDefaultTargetFunction;
+pub use danica_default::DanicaDefaultTargetFunction;
