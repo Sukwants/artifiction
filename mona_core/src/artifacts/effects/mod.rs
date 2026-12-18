@@ -70,6 +70,8 @@ pub use celestial_gift::CelestialGift;
 pub use disenchantment_in_deep_shadow::DisenchantmentInDeepShadow;
 pub use scarlet_proof::ScarletProof;
 pub use heart_of_the_furnace::HeartOfTheFurnace;
+pub use epochal_advent::EpochalAdvent;
+pub use empyrean_sojourn::EmpyreanSojourn;
 
 pub mod empty;
 pub mod adventurer;
@@ -135,6 +137,8 @@ pub mod celestial_gift;
 pub mod disenchantment_in_deep_shadow;
 pub mod scarlet_proof;
 pub mod heart_of_the_furnace;
+pub mod epochal_advent;
+pub mod empyrean_sojourn;
 
 pub fn get_effect<T: Attribute>(name: ArtifactSetName, config: &ArtifactEffectConfig, character: &Character<T>) -> Box<dyn ArtifactEffect<T>> {
     name.create_effect(config, &character.common_data)

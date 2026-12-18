@@ -43,6 +43,8 @@ pub use gest_of_the_mighty_wolf::GestOfTheMightyWolf;
 pub use a_teaspoon_of_transcendence::ATeaspoonOfTranscendence;
 pub use blade_of_atonement::BladeOfAtonement;
 pub use forged_by_the_golden_melody::ForgedByTheGoldenMelody;
+pub use torrents_of_spring::TorrentsOfSpring;
+pub use blazing_lionfang::BlazingLionfang;
 
 pub mod wolfs_gravestone;
 pub mod skyward_pride;
@@ -89,3 +91,5 @@ pub mod gest_of_the_mighty_wolf;
 pub mod a_teaspoon_of_transcendence;
 pub mod blade_of_atonement;
 pub mod forged_by_the_golden_melody;
+pub mod torrents_of_spring;
+pub mod blazing_lionfang;

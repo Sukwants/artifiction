@@ -98,5 +98,7 @@ pub enum CharacterConfig {
     Vodyanitsa { stellar_glimmer_state: StellarGlimmerState },
     Mitya { stellar_glimmer_state: StellarGlimmerState, stellar_conduct_application_count: usize },
     Valeriy { stellar_glimmer_state: StellarGlimmerState },
+    Anastasya { stellar_glimmer_state: StellarGlimmerState, stellar_conduct_application_count: usize },
+    Danica { stellar_glimmer_state: StellarGlimmerState, stellar_conduct_application_count: usize },
     NoConfig,
 }

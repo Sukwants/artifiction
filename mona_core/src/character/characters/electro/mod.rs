@@ -19,6 +19,7 @@ pub mod ineffa;
 pub mod flins;
 pub mod mitya;
 pub mod valeriy;
+pub mod danica;
 
 pub use alyosha::Alyosha;
 pub use beidou::{Beidou, BeidouDamageEnum};
@@ -41,3 +42,4 @@ pub use ineffa::Ineffa;
 pub use flins::Flins;
 pub use mitya::Mitya;
 pub use valeriy::Valeriy;
+pub use danica::Danica;

@@ -85,6 +85,7 @@ pub enum WeaponConfig {
     ATeaspoonOfTranscendence { stack: f64 },
     BladeOfAtonement { element_reaction: bool, stellar_reaction: bool },
     ForgedByTheGoldenMelody { rate1: f64, rate2: f64, rate3: f64 },
+    TorrentsOfSpring { attuned_measure_rate: f64 },
 
     // Polearm
     EngulfingLightning { rate: f64 },
@@ -198,6 +199,11 @@ pub enum WeaponConfig {
     CovenantOfFrostAndSnow { rate: f64 },
     JadeVista { same_count: usize, diff_count: usize },
     BreezeborneRefrain { rate: f64 },
+    Silverdawn { rate: f64 },
+    BlazingLionfang {
+        #[serde(default)]
+        spark_active: bool,
+    },
 }
 
 impl Default for WeaponConfig {

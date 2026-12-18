@@ -117,6 +117,7 @@ pub enum WeaponName {
     MasterKey,
     ForgedByTheGoldenMelody,
     BladeOfAtonement,
+    BlazingLionfang,
     // 5 star
     SkywardPride,
     WolfsGravestone,
@@ -129,6 +130,7 @@ pub enum WeaponName {
     AThousandBlazingSuns,
     GestOfTheMightyWolf,
     ATeaspoonOfTranscendence,
+    TorrentsOfSpring,
 
     // polearm
     // 1 star
@@ -299,4 +301,5 @@ pub enum WeaponName {
     TheDaybreakChronicles,
     GoldenFrostboundOath,
     StarsealedEdict,
+    Silverdawn,
 }

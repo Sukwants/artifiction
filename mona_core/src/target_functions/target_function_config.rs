@@ -84,6 +84,9 @@ pub enum TargetFunctionConfig {
     VodyanitsaDefault { hp_demand: f64 },
     MityaOnField {},
     MityaOffField { recharge_demand: f64 },
+    AnastasyaOnField {},
+    AnastasyaOffField {},
     ValeriyDefault { recharge_demand: f64 },
+    DanicaDefault { recharge_demand: f64 },
     NoConfig,
 }
