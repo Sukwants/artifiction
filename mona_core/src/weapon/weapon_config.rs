@@ -200,6 +200,10 @@ pub enum WeaponConfig {
     JadeVista { same_count: usize, diff_count: usize },
     BreezeborneRefrain { rate: f64 },
     Silverdawn { rate: f64 },
+    BlazingLionfang {
+        #[serde(default)]
+        spark_active: bool,
+    },
 }
 
 impl Default for WeaponConfig {

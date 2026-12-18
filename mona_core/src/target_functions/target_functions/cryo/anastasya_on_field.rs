@@ -81,8 +81,7 @@ impl TargetFunction for AnastasyaOnFieldTargetFunction {
     }
 
     fn target(&self, attribute: &TargetFunctionAttributeType, character: &Character<TargetFunctionAttributeType>, _weapon: &Weapon<TargetFunctionAttributeType>, _artifacts: &[&Artifact], enemy: &Enemy) -> f64 {
-        // 阶段一：长按极星圣裁进入荣耀加护，随后施放元素爆发「永夜将明」。
-        // 此时尚未封存队友，封存数量为0。
+        // 长按极星圣裁时尚未封存队友。
         let config_pre = CharacterSkillConfig::Anastasya {
             blessing: 1,
             crown_on_field: false,
@@ -90,8 +89,7 @@ impl TargetFunction for AnastasyaOnFieldTargetFunction {
             sealed_other_count: 0,
             anastasya_sealed: false,
         };
-        // 阶段二：元素爆发及之后的出伤。队友均视为3名处于封存或封存结束后8秒内；
-        // 安娜丝塔夏自身处于荣耀加护（未被封存）。
+        // 本轮按「永夜将明」出伤时已封存三名队友计算。
         let config_main = CharacterSkillConfig::Anastasya {
             blessing: 1,
             crown_on_field: false,
@@ -131,13 +129,22 @@ impl TargetFunction for AnastasyaOnFieldTargetFunction {
         };
 
         // 一套五段圣佑之枪（荣耀加护下普通攻击的替换形态）。
-        // 辉映·星烁状态下各段的最后一次伤害转为星烁反应伤害，在伤害函数内部按状态处理。
-        let spear_set = dmg_main(Ty::SP1) + dmg_main(Ty::SP2) + dmg_main(Ty::SP3) + dmg_main(Ty::SP4) + dmg_main(Ty::SP5);
+        // 逐段累加未转换的冰伤和转换后的星烁伤害，由伤害函数判断各项是否生效。
+        let spear_set: f64 = [
+            (Ty::SP1, Ty::SP1_STELLAR),
+            (Ty::SP2, Ty::SP2_STELLAR),
+            (Ty::SP3, Ty::SP3_STELLAR),
+            (Ty::SP4, Ty::SP4_STELLAR),
+            (Ty::SP5, Ty::SP5_STELLAR),
+        ]
+        .into_iter()
+        .map(|(cryo, stellar)| dmg_main(cryo) + dmg_main(stellar))
+        .sum();
         // 一次苍星圣敕·裁灭：一段5次冰伤 + 最后一次星烁反应伤害 + 二段 + 三段。
         // 命座6「荣耀」追加段要求自身封存且其他封存角色不超过1名，与本站场轮次
         // （队友3名封存、自身荣耀）不兼容，故不计入；伤害函数内部也按配置门控。
         let doom = dmg_main(Ty::DOOM1) + dmg_main(Ty::DOOM1_STELLAR) + dmg_main(Ty::DOOM2) + dmg_main(Ty::DOOM3);
 
-        dmg_pre(Ty::EHOLD) + dmg_pre(Ty::EVERNIGHT) + spear_set + 3.0 * doom + spear_set
+        dmg_pre(Ty::EHOLD) + dmg_main(Ty::EVERNIGHT) + spear_set + 3.0 * doom + spear_set
     }
 }

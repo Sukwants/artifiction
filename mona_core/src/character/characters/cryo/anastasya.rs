@@ -193,13 +193,14 @@ impl<A: Attribute> ChangeAttribute<A> for AnastasyaEffect {
         //   极星辉域立即产生一次增益；
         // ·星扩散：星辉风旋(Stellar Vortex)与流荡风旋(Drifting Vortex)创造时提升至二级（每1秒至多一次）；
         //   星扩散反应的基础反应系数提升10%。
-        // 仅「基础反应系数提升10%」以ElevativeBase建模；极星辉域/星辉棱晶/风旋等级机制
+        // 「基础反应系数提升10%」与星超导的附着增益一样，按反应系数乘区建模。
+        // 极星辉域/星辉棱晶/风旋等级机制
         // 依赖力场与棱镜buff系统，无法以静态属性表达，未建模。
         if self.common_data.has_talent2 {
             attribute.set_value_to_s(
                 CharacterSelector::select_all(attribute),
                 AttributeType::Invisible(InvisibleAttributeType::new_reaction(
-                    AttributeVariableType::ElevativeBase,
+                    AttributeVariableType::ElevativeCoefficient,
                     ReactionType::StellarSwirl,
                 )),
                 "安娜丝塔夏天赋2",
@@ -282,11 +283,11 @@ damage_enum!(
     SP3         // 圣佑之枪三段伤害（冰）
     SP4         // 圣佑之枪四段伤害（冰，每段，共3段）
     SP5         // 圣佑之枪五段伤害（冰，每段，共3段）
-    SP1_STELLAR // 圣佑之枪一段辉映·星烁伤害
-    SP2_STELLAR // 圣佑之枪二段辉映·星烁伤害（每段，共2段）
-    SP3_STELLAR // 圣佑之枪三段辉映·星烁伤害
-    SP4_STELLAR // 圣佑之枪四段辉映·星烁伤害（每段，共3段）
-    SP5_STELLAR // 圣佑之枪五段辉映·星烁伤害（每段，共3段）
+    SP1_STELLAR // 圣佑之枪一段最后一击转化的星烁伤害
+    SP2_STELLAR // 圣佑之枪二段最后一击转化的星烁伤害
+    SP3_STELLAR // 圣佑之枪三段最后一击转化的星烁伤害
+    SP4_STELLAR // 圣佑之枪四段最后一击转化的星烁伤害
+    SP5_STELLAR // 圣佑之枪五段最后一击转化的星烁伤害
     QTNW        // 元素爆发「致新世界」伤害（冰）
     CROWN_ADD   // 苍星圣冕追加星超导/星扩散伤害（每次）
     TRIUMPH     // 解封元素战技「苍星圣敕·凯旋」（星超导/星扩散）
@@ -424,8 +425,8 @@ impl CharacterTrait for Anastasya {
         ItemConfig {
             name: "blessing",
             title: locale!(
-                zh_cn: "当前加护（0=慈爱，1=荣耀）",
-                en: "Current Blessing (0=Love, 1=Honor)"
+                zh_cn: "当前加护",
+                en: "Current Blessing"
             ),
             config: ItemConfigType::Option2 { options_zh: "慈爱,荣耀", options_en: "Love,Honor", default: 0 }
         },
@@ -448,16 +449,16 @@ impl CharacterTrait for Anastasya {
         ItemConfig {
             name: "sealed_other_count",
             title: locale!(
-                zh_cn: "封存或封存结束后8秒内，安娜丝塔夏封存的其他角色数量（永夜将明至多封存3名）",
-                en: "Other Party Members Sealed by Anastasya during Sealing or within 8s after it ends (Evernight seals up to 3)"
+                zh_cn: "处于封存状态或封存结束后 8 秒内的其他角色数量",
+                en: "Number of Other Party Members Sealed or within 8s of Sealing Ending"
             ),
             config: ItemConfigType::Int { min: 0, max: 3, default: 0 }
         },
         ItemConfig {
             name: "anastasya_sealed",
             title: locale!(
-                zh_cn: "封存或封存结束后8秒内，安娜丝塔夏封存自身（致新世界期间切换至后台时封存自身）",
-                en: "Anastasya Is Sealed during Sealing or within 8s after it ends (self-seal when switching off-field during To the New World)"
+                zh_cn: "安娜丝塔夏处于封存状态或封存结束后 8 秒内",
+                en: "Anastasya Is Sealed or within 8s of Sealing Ending"
             ),
             config: ItemConfigType::Bool { default: false }
         },
@@ -487,12 +488,11 @@ impl CharacterTrait for Anastasya {
             // P1：角色被封存时，直至封存结束的8秒后，其「荣勋」暂时均分给未被封存的角色。
             // 命座1：均分不再使分享者的「荣勋」消失；安娜丝塔夏被封存时，均分至其他每名
             //         角色的「荣勋」改为原本的300%。
-            // sealed_other_count：安娜丝塔夏封存的其他角色数量（这些封存均分效果视为作用于
-            // 队伍中其他所有角色，但不以其他所有角色数量计算封存数量）。
-            // 其他角色的封存身份无法归属到具体角色，故对其按全体其他角色的平均值折算。
-            let others = (attribute.get_characters().len().saturating_sub(1)).max(1) as f64;
+            // 以四人队的三个队友席位和技能配置计算均分。
+            // 队友的具体封存身份未指定，故将三个席位的平均增益赋给计算中载入的所有队友。
+            let others = 3.0;
             let sealed_self = anastasya_sealed;
-            let s = (sealed_other_count as f64).min(others);
+            let s = sealed_other_count.min(3) as f64;
             let un_others = others - s;
 
             // 安娜丝塔夏自身实际保有的「荣勋」份数
@@ -513,8 +513,12 @@ impl CharacterTrait for Anastasya {
             }
             if sealed_self {
                 // 安娜丝塔夏被封存时其均出的份额：命座1下每名其他角色获得300%，
-                // 否则视为均分给队伍中其他所有角色（每人 1/others 份）。
-                m_others += if c >= 1 { ANASTASYA_SKILL.c1_sealed_mult } else { 1.0 / others };
+                // 零命只均分给未被封存者，有接收者时折算为每个队友席位平均 1/3 份。
+                if c >= 1 {
+                    m_others += ANASTASYA_SKILL.c1_sealed_mult;
+                } else if un_others > 0.0 {
+                    m_others += 1.0 / others;
+                }
             }
 
             let self_id = attribute.get_character().character_id;

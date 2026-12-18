@@ -9,8 +9,7 @@ impl<A: Attribute> WeaponEffect<A> for BlazingLionfangEffect {
 
         // 「焕生星火」：装备者处于队伍后台至少5秒后获得（资料参数 params[0] = 5.0），
         // 装备者不在队伍后台超过10秒后移除（params[4] = 10.0）。
-        // 配装优化面向装备者自身上场输出的时段，该条件在输出窗口内视为满足且数值不随过程变化，
-        // 故直接按精炼等级常驻施加攻击力提升（params[1] = 0.20 + 0.05 * (refine - 1)）。
+        // 仅在配置确认「焕生星火」生效时创建此效果。
         attribute.add_atk_percentage("炎烈狮牙被动", 0.15 + 0.05 * refine);
 
         // 切换上场时对附近敌人造成相当于装备者攻击力 280%-560% 的范围伤害（params[2]，每14秒至多一次），
@@ -40,7 +39,19 @@ impl WeaponTrait for BlazingLionfang {
         )
     };
 
-    fn get_effect<A: Attribute>(_character: &CharacterCommonData, _config: &WeaponConfig) -> Option<Box<dyn WeaponEffect<A>>> {
-        Some(Box::new(BlazingLionfangEffect))
+    #[cfg(not(target_family = "wasm"))]
+    const CONFIG_DATA: Option<&'static [ItemConfig]> = Some(&[
+        ItemConfig {
+            name: "spark_active",
+            title: locale!(zh_cn: "「焕生星火」已生效", en: "Revitalizing Spark Active"),
+            config: ItemConfigType::Bool { default: false },
+        },
+    ]);
+
+    fn get_effect<A: Attribute>(_character: &CharacterCommonData, config: &WeaponConfig) -> Option<Box<dyn WeaponEffect<A>>> {
+        match config {
+            WeaponConfig::BlazingLionfang { spark_active: true } => Some(Box::new(BlazingLionfangEffect)),
+            _ => None,
+        }
     }
 }
